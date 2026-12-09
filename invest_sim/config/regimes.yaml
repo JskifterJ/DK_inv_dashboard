@@ -1,0 +1,5 @@
+# Macro regimes shared by every country. Shifts are added to the user's
+# base assumptions; vol_multiplier scales the Monte Carlo shock size.
+Base: {salary_growth: 0.025, inflation: 0.020, return_shift: 0.000, rate_shift: 0.000, house_shift: 0.000, vol_multiplier: 1.00}
+Bull: {salary_growth: 0.032, inflation: 0.022, return_shift: 0.018, rate_shift: -0.004, house_shift: 0.010, vol_multiplier: 0.85}
+Bear: {salary_growth: 0.010, inflation: 0.030, return_shift: -0.030, rate_shift: 0.010, house_shift: -0.010, vol_multiplier: 1.35}

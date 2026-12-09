@@ -1,0 +1,52 @@
+# Danish tax parameters, income year 2026 (simplified model).
+# Every figure has an entry under `sources`. `verified: false` marks an estimate
+# or a modelling assumption that was not checked against an official 2026 source.
+country: DK
+year: 2026
+currency: DKK
+
+share_income:            # aktieindkomst, PSL § 8a
+  low_rate: 0.27
+  high_rate: 0.42
+  threshold_single: 79400
+  threshold_married: 158800   # 2 x single; unused quota transfers between spouses
+
+ask:                     # aktiesparekonto
+  rate: 0.17
+  deposit_cap: 174200    # per person, cumulative deposits
+
+corporate:
+  rate: 0.22             # selskabsskat
+  holding_admin_cost: 20000   # DKK/year, accountant + annual report (assumption)
+
+personal_income:         # 2026 structure after the 2026 top-tax reform
+  am_rate: 0.08          # arbejdsmarkedsbidrag on gross wages
+  bottom_rate: 0.1201    # bundskat
+  personal_allowance: 54100
+  middle_rate: 0.075     # mellemskat
+  middle_threshold: 641200
+  top_rate: 0.075        # topskat
+  top_threshold: 777900
+  toptop_rate: 0.05      # toptopskat
+  toptop_threshold: 2592500
+  tax_ceiling: 0.4457    # skatteloft: kommune + bund + mellemskat
+  default_municipal_rate: 0.25
+
+capital_income:
+  interest_deduction_low: 0.33     # tax value of negative capital income
+  interest_deduction_high: 0.25    # above the threshold below
+  interest_deduction_threshold_single: 50000
+  interest_deduction_threshold_married: 100000
+  positive_rate: 0.42              # upper bound on positive capital income (bonds)
+
+equity_dividend_yield: 0.02        # share of equity return paid out as dividends (assumption)
+typical_effective_rate: [0.25, 0.55]
+
+sources:
+  share_income: {url: "https://themis.dk/synopsis/docs/Oversigt_over_beloebsgraenser_2026_.html", verified: true, note: "Progression limit 79,400 (2026). 27/42 % rates per PSL § 8a."}
+  ask: {url: "https://skat.dk/borger/aktier-og-andre-vaerdipapirer/aktiesparekonto", verified: true, note: "Deposit cap 174,200 and 17 % rate for 2026."}
+  corporate: {url: "https://themis.dk/synopsis/docs/Oversigt_over_beloebsgraenser_2026_.html", verified: true, note: "Selskabsskat 22 %. Holding admin cost is an assumption (verified: false)."}
+  personal_income: {url: "https://themis.dk/synopsis/docs/Oversigt_over_beloebsgraenser_2026_.html", verified: true, note: "AM 8 %, bundskat 12.01 %, personfradrag 54,100, mellemskat 7.5 % > 641,200, topskat 7.5 % > 777,900, toptopskat 5 % > 2,592,500, skatteloft 44.57 %. Municipal rate default is an assumption."}
+  capital_income: {url: "https://themis.dk/synopsis/docs/Oversigt_over_beloebsgraenser_2026_.html", verified: true, note: "Negative capital income worth 33 % up to 50,000 (100,000 married), 25 % above. Positive-capital-income rate 42 % is the skatteloft, used as an upper bound."}
+  equity_dividend_yield: {url: "", verified: false, note: "Modelling assumption."}
+  typical_effective_rate: {url: "", verified: false, note: "Sanity range for the assumptions check."}

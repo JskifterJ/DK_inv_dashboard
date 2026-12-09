@@ -26,3 +26,7 @@ advisor_summary.csv
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Price cache (if pointed inside the repo)
+.cache/
+projection.csv

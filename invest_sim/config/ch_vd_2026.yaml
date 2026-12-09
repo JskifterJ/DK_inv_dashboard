@@ -1,0 +1,89 @@
+# Swiss tax parameters, tax year 2026, resident household in Canton Vaud.
+# Federal + cantonal + communal levels, simplified but structurally right:
+#   cantonal/communal tax = base tax (Vaud scale) x (cantonal coeff. + communal coeff.)
+# Every figure has an entry under `sources`; `verified: false` flags an estimate.
+country: CH
+canton: VD
+year: 2026
+currency: CHF
+
+federal:
+  # Art. 36 DBG, Tarif 2026. Knots are (taxable income, tax at that income);
+  # tax is linear between knots, `top_rate` applies above the last knot.
+  single_knots: [[15200, 0], [33200, 138.60], [43500, 229.20], [58000, 612.00],
+                 [76200, 1152.50], [82100, 1502.95], [108900, 3271.75],
+                 [141500, 6140.55], [185100, 10936.55], [793900, 91298.15],
+                 [794000, 91310.00]]
+  married_knots: [[29700, 0], [53400, 237.00], [61300, 395.00], [79100, 929.00],
+                  [94900, 1561.00], [108700, 2251.00], [120600, 2965.00],
+                  [130500, 3658.00], [138400, 4290.00], [144300, 4821.00],
+                  [148300, 5221.00], [150400, 5452.00], [152400, 5692.00],
+                  [941300, 108249.00], [941400, 108261.00]]
+  top_rate: 0.115
+  child_tax_credit: 263          # per child, off the tax amount
+  child_deduction: 6800
+  married_deduction: 2800
+  insurance_deduction_single: 1800    # with 2nd/3a pillar contributions
+  insurance_deduction_married: 3700
+  lump_sum_rate_fraction: 0.2         # capital benefits taxed at 1/5 of the scale rate
+
+vaud:
+  # Barèmes sommaires de l'impôt cantonal de base 2026 (coefficient 100 %).
+  income_knots: [[0, 0], [1600, 16], [3400, 52], [5100, 103], [8300, 231],
+                 [11900, 411], [15100, 603], [23600, 1198], [40500, 2550],
+                 [57200, 4053], [74400, 5773], [91200, 7621], [108100, 9649],
+                 [135000, 13011.5], [162000, 16521.5], [192500, 20639],
+                 [223000, 24909], [256000, 29694], [291700, 35049]]
+  income_top_rate: 0.155
+  wealth_knots: [[60000, 32.65], [95000, 66.60], [120000, 108.85], [177000, 205.20],
+                 [355000, 635.95], [711000, 1757.35]]
+  wealth_top_rate: 0.00339
+  wealth_exemption_single: 60000      # net wealth below this is not taxed
+  wealth_exemption_married: 120000
+  cantonal_coefficient: 1.55
+  cantonal_income_reduction: 0.05     # LRIPP: cantonal base income tax cut 5 % in 2026
+  family_quotient_single: 1.0
+  family_quotient_married: 1.8
+  family_quotient_per_child: 0.5
+  health_insurance_deduction_single: 5000
+  health_insurance_deduction_married: 9900
+  health_insurance_deduction_child: 1300
+  lump_sum_rate_fraction: 0.2         # art. 49 LI: 1/5 of the art. 47 scale rates
+  municipalities:
+    Pully: {communal_coefficient: 0.61, property_tax_permille: 0.7}
+    Lausanne: {communal_coefficient: 0.785, property_tax_permille: 1.5}
+
+professional_expenses:          # flat "other professional expenses", federal and Vaud
+  rate: 0.03
+  min: 2000
+  max: 4000
+
+social:
+  ahv_iv_eo_employee: 0.053     # AHV/AVS 4.35 + IV/AI 0.7 + EO/APG 0.25
+  alv_employee: 0.011
+  alv_ceiling: 148200
+  bvg_employee_default: 0.07    # employee share of pillar-2 contributions (estimate)
+  bvg_min_interest: 0.0125      # BVG minimum interest rate 2026
+
+pillar3a:
+  cap_with_pillar2: 7258        # per earning person
+  cap_without_pillar2: 36288
+
+withholding_tax:
+  rate: 0.35                    # Verrechnungssteuer on Swiss dividends and interest
+
+interest_deduction_cap_extra: 50000   # private interest deductible up to investment income + 50k
+property_fiscal_value_ratio: 0.7      # Vaud fiscal value as share of market value (estimate)
+typical_effective_rate: [0.10, 0.40]
+
+sources:
+  federal: {url: "https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf", verified: true, note: "ESTV circular 2-215-D-2025 of 11 Sep 2025: Tarif 2026 (Art. 36 DBG), child credit 263, Kinderabzug 6,800, Verheiratetenabzug 2,800, insurance deduction 1,800/3,700. Lump-sum 1/5 rule: Art. 38 DBG."}
+  vaud: {url: "https://www.vd.ch/fileadmin/user_upload/organisation/dfin/aci/fichiers_pdf/Tableau_des_d%C3%A9ductions_2026.pdf", verified: true, note: "Vaud ACI 'Tableau des principales déductions 2026': base income and wealth scales, wealth exemption 60k/120k, cantonal coefficient 155 %, family quotient 1.0/1.8/+0.5, health-insurance deduction. 5 % cut: LRIPP art. 4 al. 2 (lexfind.ch/tolv/258025). Lump-sum 1/5: art. 49 LI as quoted on an official Vaud ACI form."}
+  vaud_municipalities: {url: "https://www.vd.ch/etat-droit-finances/communes/finances-communales/arretes-dimposition-et-tableaux-des-impots-communaux", verified: true, note: "Canton table 'Arrêtés d'imposition 2026': Pully 61 %, property tax 0.7 per mille; Lausanne 78.5 %, 1.5 per mille."}
+  professional_expenses: {url: "https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf", verified: true, note: "Federal 'Übrige Berufskosten' min 2,000 max 4,000 at 3 %; Vaud code 160 same."}
+  social: {url: "https://www.bsv.admin.ch/fr/cotisations-apercu", verified: true, note: "BSV 2026: employee AHV/IV/EO 5.3 %, ALV 1.1 % up to 148,200. BVG minimum rate 1.25 % for 2026 (admin.ch). Employee BVG share 7 % is an ESTIMATE (depends on age and plan)."}
+  pillar3a: {url: "https://www.vd.ch/fileadmin/user_upload/organisation/dfin/aci/fichiers_pdf/Tableau_des_d%C3%A9ductions_2026.pdf", verified: true, note: "Vaud deduction code 310 for 2026: 7,258 with pillar 2, 20 % of net income up to 36,288 without."}
+  withholding_tax: {url: "https://www.estv.admin.ch/de/verrechnungssteuer-rueckerstatten-lassen", verified: true, note: "35 % on dividends and interest (Art. 13 VStG). Residents who declare the income and assets get it credited against cantonal tax or refunded by the canton of residence."}
+  interest_deduction_cap_extra: {url: "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de", verified: true, note: "Art. 33 al. 1 let. a DBG: private interest deductible up to gross investment income + 50,000."}
+  property_fiscal_value_ratio: {url: "", verified: false, note: "ESTIMATE. Vaud fiscal values are usually well below market value; varies by property."}
+  typical_effective_rate: {url: "", verified: false, note: "Sanity range for the assumptions check."}
